@@ -24,9 +24,6 @@ BarbershopWebApp is a full-stack web application I developed as part of my Softw
 ## Purpose
 This project demonstrates full-stack development skills, database integration, authentication, validation, and building a user-friendly scheduling application.
 
-## Author
-John Granat
-
 ## Application Screenshots
 
 ### Client Dashboard
@@ -58,3 +55,7 @@ John Granat
 
 ### Edit Services
 ![Edit Services](docs/Screenshots/EditServices.png)
+
+## Author
+John Granat  
+Bachelor of Science - Software Engineering
