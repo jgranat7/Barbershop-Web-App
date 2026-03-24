@@ -1,0 +1,51 @@
+﻿@page
+@model BarbershopWebApp.Pages.Barber.Appointments.DetailsModel
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Roles = "Barber")]
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Appointment</h4>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-2">Client Email</dt>
+        <dd class="col-sm-10">
+            @(Model.Appointment.ClientUser != null
+                        ? Model.Appointment.ClientUser.Email
+                        : "(Unknown)")
+        </dd>
+
+        <dt class="col-sm-2">Service</dt>
+        <dd class="col-sm-10">
+            @(Model.Appointment.Service != null
+                        ? Model.Appointment.Service.Name
+                        : "(Unknown)")
+        </dd>
+
+        <dt class="col-sm-2">Start Time</dt>
+        <dd class="col-sm-10">
+            @Model.Appointment.StartDateTime.ToString("MMM d, yyyy h:mm tt")
+        </dd>
+
+        <dt class="col-sm-2">End Time</dt>
+        <dd class="col-sm-10">
+            @Model.Appointment.EndDateTime.ToString("MMM d, yyyy h:mm tt")
+        </dd>
+
+        <dt class="col-sm-2">Status</dt>
+        <dd class="col-sm-10">
+            @Model.Appointment.Status
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.Appointment.Id">Edit</a> |
+    <a asp-page="./Index">Back to List</a>
+</div>

@@ -1,0 +1,68 @@
+﻿@page
+@model BarbershopWebApp.Pages.Barber.Appointments.CreateModel
+@using Microsoft.AspNetCore.Authorization
+@using BarbershopWebApp.Models
+@attribute [Authorize(Roles = "Barber")]
+
+@{
+    ViewData["Title"] = "Create Appointment";
+}
+
+<h1>Create Appointment</h1>
+
+<h4>Appointment</h4>
+<hr />
+
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <input type="hidden" asp-for="Appointment.EndDateTime" />
+
+    <dl class="row">
+        <dt class="col-sm-2">Client Email</dt>
+        <dd class="col-sm-10">
+            <select asp-for="Appointment.ClientUserId"
+                    class="form-control"
+                    asp-items="Model.ClientOptions">
+                <option value="">-- Select Client --</option>
+            </select>
+            <span asp-validation-for="Appointment.ClientUserId" class="text-danger"></span>
+        </dd>
+
+        <dt class="col-sm-2">Service</dt>
+        <dd class="col-sm-10">
+            <select asp-for="Appointment.ServiceId"
+                    class="form-control"
+                    asp-items="Model.ServiceOptions">
+                <option value="">-- Select Service --</option>
+            </select>
+            <span asp-validation-for="Appointment.ServiceId" class="text-danger"></span>
+        </dd>
+
+        <dt class="col-sm-2">Start Time</dt>
+        <dd class="col-sm-10">
+            <input asp-for="Appointment.StartDateTime" class="form-control" type="datetime-local" />
+            <span asp-validation-for="Appointment.StartDateTime" class="text-danger"></span>
+        </dd>
+
+        <dt class="col-sm-2">Status</dt>
+        <dd class="col-sm-10">
+            <select asp-for="Appointment.Status"
+                    class="form-control"
+                    asp-items="Html.GetEnumSelectList<AppointmentStatus>()">
+            </select>
+            <span asp-validation-for="Appointment.Status" class="text-danger"></span>
+        </dd>
+    </dl>
+
+    <div class="mt-3">
+        <input type="submit" value="Create" class="btn btn-primary" />
+        <a asp-page="./Index" class="ms-2">Back to List</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

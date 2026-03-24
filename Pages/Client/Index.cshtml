@@ -1,0 +1,20 @@
+﻿@page
+@model BarbershopWebApp.Pages.Client.IndexModel
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Roles = "Client")]
+
+@{
+    ViewData["Title"] = "Client Dashboard";
+}
+
+<h1>Client Dashboard</h1>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info">@TempData["Message"]</div>
+}
+
+<ul>
+    <li><a asp-page="/Client/Appointments/Request">Request Appointment</a></li>
+    <li><a asp-page="/Client/Appointments/Index">My Appointments</a></li>
+</ul>

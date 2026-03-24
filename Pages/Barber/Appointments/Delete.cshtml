@@ -1,0 +1,50 @@
+﻿@page
+@model BarbershopWebApp.Pages.Barber.Appointments.DeleteModel
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Roles = "Barber")]
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete</h1>
+
+<h3>Are you sure you want to delete this?</h3>
+
+<div>
+    <h4>Appointment</h4>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-2">Client Email</dt>
+        <dd class="col-sm-10">
+            @(Model.Appointment.ClientUser != null ? Model.Appointment.ClientUser.Email : "(Unknown)")
+        </dd>
+
+        <dt class="col-sm-2">Service</dt>
+        <dd class="col-sm-10">
+            @(Model.Appointment.Service != null ? Model.Appointment.Service.Name : "(Unknown)")
+        </dd>
+
+        <dt class="col-sm-2">Start Time</dt>
+        <dd class="col-sm-10">
+            @Model.Appointment.StartDateTime.ToString("MMM d, yyyy h:mm tt")
+        </dd>
+
+        <dt class="col-sm-2">End Time</dt>
+        <dd class="col-sm-10">
+            @Model.Appointment.EndDateTime.ToString("MMM d, yyyy h:mm tt")
+        </dd>
+
+        <dt class="col-sm-2">Status</dt>
+        <dd class="col-sm-10">
+            @Model.Appointment.Status
+        </dd>
+    </dl>
+
+    <form method="post">
+        <input type="hidden" asp-for="Appointment.Id" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-page="./Index">Back to List</a>
+    </form>
+</div>

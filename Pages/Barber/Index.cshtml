@@ -1,0 +1,16 @@
+﻿@page
+@model BarbershopWebApp.Pages.Barber.IndexModel
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Roles = "Barber")]
+
+@{
+    ViewData["Title"] = "Barber Dashboard";
+}
+
+<h1>Barber Dashboard</h1>
+
+<ul>
+    <li><a asp-page="/Barber/Services/Index">Manage Services</a></li>
+    <li><a asp-page="/Barber/Appointments/Index">Manage Appointments</a></li>
+    <li><a asp-page="/Barber/Reports/Index">Reports</a></li>
+</ul>

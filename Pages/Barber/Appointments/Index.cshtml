@@ -1,0 +1,79 @@
+﻿@page
+@model BarbershopWebApp.Pages.Barber.Appointments.IndexModel
+@using Microsoft.AspNetCore.Authorization
+@using BarbershopWebApp.Models
+@attribute [Authorize(Roles = "Barber")]
+
+@{
+    ViewData["Title"] = "Manage Appointments";
+}
+
+<h1>Manage Appointments</h1>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info">@TempData["Message"]</div>
+}
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Client</th>
+            <th>Service</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Appointment)
+        {
+            <tr>
+                <td>
+                    @(item.ClientUser != null ? item.ClientUser.Email : item.ClientUserId)
+                </td>
+                <td>
+                    @(item.Service != null ? item.Service.Name : "(Unknown)")
+                </td>
+                <td>
+                    @item.StartDateTime.ToString("MMM d, yyyy h:mm tt")
+                </td>
+                <td>
+                    @item.EndDateTime.ToString("MMM d, yyyy h:mm tt")
+                </td>
+                <td>
+                    @item.Status
+                </td>
+                <td>
+                    @if (item.Status == AppointmentStatus.Pending)
+                    {
+                        <form method="post" asp-page-handler="Approve" class="d-inline">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-success">
+                                Approve
+                            </button>
+                        </form>
+
+                        <form method="post" asp-page-handler="Deny" class="d-inline ms-1">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                Deny
+                            </button>
+                        </form>
+
+                        <span class="mx-2">|</span>
+                    }
+
+                    <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

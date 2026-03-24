@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36811.4
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BarbershopWebApp", "BarbershopWebApp.csproj", "{1FD0C091-5E80-4ED6-8B69-5B06E06740EA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BarbershopWebApp.Tests", "..\BarbershopWebApp.Tests\BarbershopWebApp.Tests.csproj", "{8BE3ABDA-F540-4BBA-8E06-A600E9F22C39}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1FD0C091-5E80-4ED6-8B69-5B06E06740EA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1FD0C091-5E80-4ED6-8B69-5B06E06740EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1FD0C091-5E80-4ED6-8B69-5B06E06740EA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1FD0C091-5E80-4ED6-8B69-5B06E06740EA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8BE3ABDA-F540-4BBA-8E06-A600E9F22C39}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8BE3ABDA-F540-4BBA-8E06-A600E9F22C39}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8BE3ABDA-F540-4BBA-8E06-A600E9F22C39}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8BE3ABDA-F540-4BBA-8E06-A600E9F22C39}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {20255C2A-4EEC-46CB-9B93-5A905F41AB5B}
+	EndGlobalSection
+EndGlobal
