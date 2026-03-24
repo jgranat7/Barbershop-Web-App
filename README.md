@@ -26,3 +26,35 @@ This project demonstrates full-stack development skills, database integration, a
 
 ## Author
 John Granat
+
+## Application Screenshots
+
+### Client Dashboard
+![Client Dashboard](docs/Screenshots/ClientDashboard.png)
+
+### Client Request Appointment
+![Request Appointment](docs/Screenshots/Client_RequestAppointment.png)
+
+### Client Manage Appointments
+![Client Appointments](docs/Screenshots/Client_ManageAppointments.png)
+
+### Barber Dashboard
+![Barber Dashboard](docs/Screenshots/BarberDashboard.png)
+
+### Barber Manage Appointments
+![Barber Appointments](docs/Screenshots/Barber_ManageAppointments.png)
+
+### Barber Manage Services
+![Barber Services](docs/Screenshots/Barber_ManageServices.png)
+
+### Barber Reports
+![Reports](docs/Screenshots/Barber_GenerateReports.png)
+
+### Create Appointment
+![Create Appointment](docs/Screenshots/CreateAppointment.png)
+
+### Manage Services
+![Manage Services](docs/Screenshots/ManageServices.png)
+
+### Edit Services
+![Edit Services](docs/Screenshots/EditServices.png)
